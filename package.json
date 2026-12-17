@@ -1,0 +1,177 @@
+{
+  "name": "three-realism-kit",
+  "version": "1.0.0",
+  "description": "Modular, domain-agnostic TypeScript and Three.js WebGL realism library",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "manifest.json",
+    "README.md"
+  ],
+  "exports": {
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "import": "./dist/contracts/index.js",
+      "default": "./dist/contracts/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest/index.d.ts",
+      "import": "./dist/manifest/index.js",
+      "default": "./dist/manifest/index.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./fracture": {
+      "types": "./dist/fracture/index.d.ts",
+      "import": "./dist/fracture/index.js",
+      "default": "./dist/fracture/index.js"
+    },
+    "./mesh-slice": {
+      "types": "./dist/mesh-slice/index.d.ts",
+      "import": "./dist/mesh-slice/index.js",
+      "default": "./dist/mesh-slice/index.js"
+    },
+    "./terrain-sculpt": {
+      "types": "./dist/terrain-sculpt/index.d.ts",
+      "import": "./dist/terrain-sculpt/index.js",
+      "default": "./dist/terrain-sculpt/index.js"
+    },
+    "./decal-pool": {
+      "types": "./dist/decal-pool/index.d.ts",
+      "import": "./dist/decal-pool/index.js",
+      "default": "./dist/decal-pool/index.js"
+    },
+    "./ragdoll": {
+      "types": "./dist/ragdoll/index.d.ts",
+      "import": "./dist/ragdoll/index.js",
+      "default": "./dist/ragdoll/index.js"
+    },
+    "./platform-motion": {
+      "types": "./dist/platform-motion/index.d.ts",
+      "import": "./dist/platform-motion/index.js",
+      "default": "./dist/platform-motion/index.js"
+    },
+    "./hull-buoyancy": {
+      "types": "./dist/hull-buoyancy/index.d.ts",
+      "import": "./dist/hull-buoyancy/index.js",
+      "default": "./dist/hull-buoyancy/index.js"
+    },
+    "./constraint-chains": {
+      "types": "./dist/constraint-chains/index.d.ts",
+      "import": "./dist/constraint-chains/index.js",
+      "default": "./dist/constraint-chains/index.js"
+    },
+    "./cloth-tear": {
+      "types": "./dist/cloth-tear/index.d.ts",
+      "import": "./dist/cloth-tear/index.js",
+      "default": "./dist/cloth-tear/index.js"
+    },
+    "./water-ripples": {
+      "types": "./dist/water-ripples/index.d.ts",
+      "import": "./dist/water-ripples/index.js",
+      "default": "./dist/water-ripples/index.js"
+    },
+    "./weather-atmosphere": {
+      "types": "./dist/weather-atmosphere/index.d.ts",
+      "import": "./dist/weather-atmosphere/index.js",
+      "default": "./dist/weather-atmosphere/index.js"
+    },
+    "./foliage-wake": {
+      "types": "./dist/foliage-wake/index.d.ts",
+      "import": "./dist/foliage-wake/index.js",
+      "default": "./dist/foliage-wake/index.js"
+    },
+    "./surface-detail": {
+      "types": "./dist/surface-detail/index.d.ts",
+      "import": "./dist/surface-detail/index.js",
+      "default": "./dist/surface-detail/index.js"
+    },
+    "./crowd-avoidance": {
+      "types": "./dist/crowd-avoidance/index.d.ts",
+      "import": "./dist/crowd-avoidance/index.js",
+      "default": "./dist/crowd-avoidance/index.js"
+    },
+    "./spline-transit": {
+      "types": "./dist/spline-transit/index.d.ts",
+      "import": "./dist/spline-transit/index.js",
+      "default": "./dist/spline-transit/index.js"
+    },
+    "./spatial-perception": {
+      "types": "./dist/spatial-perception/index.d.ts",
+      "import": "./dist/spatial-perception/index.js",
+      "default": "./dist/spatial-perception/index.js"
+    },
+    "./render-portals": {
+      "types": "./dist/render-portals/index.d.ts",
+      "import": "./dist/render-portals/index.js",
+      "default": "./dist/render-portals/index.js"
+    },
+    "./lod-impostor": {
+      "types": "./dist/lod-impostor/index.d.ts",
+      "import": "./dist/lod-impostor/index.js",
+      "default": "./dist/lod-impostor/index.js"
+    },
+    "./camera-rig": {
+      "types": "./dist/camera-rig/index.d.ts",
+      "import": "./dist/camera-rig/index.js",
+      "default": "./dist/camera-rig/index.js"
+    },
+    "./gpu-particles": {
+      "types": "./dist/gpu-particles/index.d.ts",
+      "import": "./dist/gpu-particles/index.js",
+      "default": "./dist/gpu-particles/index.js"
+    },
+    "./foley-audio": {
+      "types": "./dist/foley-audio/index.d.ts",
+      "import": "./dist/foley-audio/index.js",
+      "default": "./dist/foley-audio/index.js"
+    },
+    "./grammar-layout": {
+      "types": "./dist/grammar-layout/index.d.ts",
+      "import": "./dist/grammar-layout/index.js",
+      "default": "./dist/grammar-layout/index.js"
+    },
+    "./ik-locomotion": {
+      "types": "./dist/ik-locomotion/index.d.ts",
+      "import": "./dist/ik-locomotion/index.js",
+      "default": "./dist/ik-locomotion/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "tsx scripts/build.ts",
+    "build:app": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/run.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "three": "^0.186.1"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "express": "^4.21.2",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.187.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

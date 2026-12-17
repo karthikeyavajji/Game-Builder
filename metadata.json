@@ -1,0 +1,6 @@
+{
+  "name": "Three.js WebGL Realism Library",
+  "description": "Modular, domain-agnostic TypeScript and Three.js WebGL realism library with 25 ESM subpath exports for fracture, slicing, terrain, fluids, XPBD physics, shaders, crowd AI, audio, and procedural kinematics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
