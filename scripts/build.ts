@@ -41,9 +41,9 @@ const MODULES = [
 
 async function runBuild(): Promise<void> {
   const root = process.cwd();
-  const distDir = path.join(root, 'dist');
-  fs.rmSync(distDir, { recursive: true, force: true });
-  fs.mkdirSync(distDir, { recursive: true });
+  const outDir = path.join(root, 'pkg');
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
 
   const entryPoints: Record<string, string> = {};
   for (const mod of MODULES) {
@@ -52,7 +52,7 @@ async function runBuild(): Promise<void> {
 
   await build({
     entryPoints,
-    outdir: distDir,
+    outdir: outDir,
     bundle: true,
     format: 'esm',
     platform: 'neutral',
@@ -74,7 +74,7 @@ async function runBuild(): Promise<void> {
     throw new Error('Missing manifest.json at repository root');
   }
 
-  fs.copyFileSync(rootManifestPath, path.join(distDir, 'manifest.json'));
+  fs.copyFileSync(rootManifestPath, path.join(outDir, 'manifest.json'));
 
   const manifest = JSON.parse(fs.readFileSync(rootManifestPath, 'utf8')) as {
     subpaths: Array<{ subpath: string }>;
@@ -82,8 +82,8 @@ async function runBuild(): Promise<void> {
 
   for (const entry of manifest.subpaths) {
     const folder = entry.subpath.startsWith('./') ? entry.subpath.slice(2) : entry.subpath;
-    const jsFile = path.join(distDir, folder, 'index.js');
-    const dtsFile = path.join(distDir, folder, 'index.d.ts');
+    const jsFile = path.join(outDir, folder, 'index.js');
+    const dtsFile = path.join(outDir, folder, 'index.d.ts');
 
     if (!fs.existsSync(jsFile)) {
       throw new Error(`Build verification failed: missing ${jsFile} for ${entry.subpath}`);
@@ -102,7 +102,7 @@ async function runBuild(): Promise<void> {
     }
   }
 
-  console.log(`Verified & built ${MODULES.length} ESM modules + .d.ts declarations into dist/`);
+  console.log(`Verified & built ${MODULES.length} ESM modules + .d.ts declarations into pkg/`);
 }
 
 runBuild().catch((err) => {

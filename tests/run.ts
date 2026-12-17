@@ -59,9 +59,9 @@ function assertFiniteBufferAttr(geo: THREE.BufferGeometry, attrName: string): vo
   }
 }
 
-async function testSubpathImportsAndDistSafety(): Promise<void> {
+async function testSubpathImportsAndPkgSafety(): Promise<void> {
   const root = process.cwd();
-  const distDir = path.join(root, 'dist');
+  const outDir = path.join(root, 'pkg');
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as {
     exports: Record<string, unknown>;
   };
@@ -72,13 +72,13 @@ async function testSubpathImportsAndDistSafety(): Promise<void> {
   for (const sp of subpaths) {
     assert.ok(pkg.exports[sp], `package.json missing export for ${sp}`);
     const folder = sp.slice(2);
-    const jsPath = path.join(distDir, folder, 'index.js');
-    const dtsPath = path.join(distDir, folder, 'index.d.ts');
+    const jsPath = path.join(outDir, folder, 'index.js');
+    const dtsPath = path.join(outDir, folder, 'index.d.ts');
     assert.ok(fs.existsSync(jsPath), `Missing built JS for ${sp}: ${jsPath}`);
     assert.ok(fs.existsSync(dtsPath), `Missing built .d.ts for ${sp}: ${dtsPath}`);
 
     const code = fs.readFileSync(jsPath, 'utf8');
-    // Verify three is never bundled into dist/
+    // Verify three is never bundled into pkg/
     assert.ok(!code.includes('WebGLRenderer.js'), `Found bundled three internals in ${jsPath}`);
     assert.ok(!code.includes('THREE.REVISION'), `Found bundled THREE.REVISION in ${jsPath}`);
 
@@ -851,14 +851,14 @@ function testNew8Modules(): void {
 async function main(): Promise<void> {
   assert.equal(LIBRARY_MANIFEST.subpaths.length, 33);
   testZeroRegexInSrc();
-  await testSubpathImportsAndDistSafety();
+  await testSubpathImportsAndPkgSafety();
   testFractureAndSupportGraph();
   testMeshSlice();
   testTerrainSculpt();
   testPhysicsAndSimulationModules();
   testShadersCrowdSplineCameraAudioGrammarIK();
   testNew8Modules();
-  console.log('ALL 33 SUBPATH TESTS, DIST SAFETY CHECKS, AND ZERO-REGEX GATES PASSED');
+  console.log('ALL 33 SUBPATH TESTS, PKG SAFETY CHECKS, AND ZERO-REGEX GATES PASSED');
 }
 
 main().catch((err) => {

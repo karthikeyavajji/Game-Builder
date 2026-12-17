@@ -11,7 +11,7 @@
     "emitDeclarationOnly": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "outDir": "./dist",
+    "outDir": "./pkg",
     "rootDir": "./src"
   },
   "include": [
@@ -49,5 +49,5 @@
     "src/fluid-plume/**/*.ts",
     "src/hud-and-replay/**/*.ts"
   ],
-  "exclude": ["node_modules", "dist", "tests", "src/App.tsx", "src/main.tsx", "src/showcase"]
+  "exclude": ["node_modules", "dist", "pkg", "tests", "src/App.tsx", "src/main.tsx", "src/showcase"]
 }

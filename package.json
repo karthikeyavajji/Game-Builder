@@ -5,176 +5,176 @@
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist",
+    "pkg",
     "manifest.json",
     "README.md"
   ],
   "exports": {
     "./contracts": {
-      "types": "./dist/contracts/index.d.ts",
-      "import": "./dist/contracts/index.js",
-      "default": "./dist/contracts/index.js"
+      "types": "./pkg/contracts/index.d.ts",
+      "import": "./pkg/contracts/index.js",
+      "default": "./pkg/contracts/index.js"
     },
     "./manifest": {
-      "types": "./dist/manifest/index.d.ts",
-      "import": "./dist/manifest/index.js",
-      "default": "./dist/manifest/index.js"
+      "types": "./pkg/manifest/index.d.ts",
+      "import": "./pkg/manifest/index.js",
+      "default": "./pkg/manifest/index.js"
     },
     "./manifest.json": "./manifest.json",
     "./fracture": {
-      "types": "./dist/fracture/index.d.ts",
-      "import": "./dist/fracture/index.js",
-      "default": "./dist/fracture/index.js"
+      "types": "./pkg/fracture/index.d.ts",
+      "import": "./pkg/fracture/index.js",
+      "default": "./pkg/fracture/index.js"
     },
     "./mesh-slice": {
-      "types": "./dist/mesh-slice/index.d.ts",
-      "import": "./dist/mesh-slice/index.js",
-      "default": "./dist/mesh-slice/index.js"
+      "types": "./pkg/mesh-slice/index.d.ts",
+      "import": "./pkg/mesh-slice/index.js",
+      "default": "./pkg/mesh-slice/index.js"
     },
     "./terrain-sculpt": {
-      "types": "./dist/terrain-sculpt/index.d.ts",
-      "import": "./dist/terrain-sculpt/index.js",
-      "default": "./dist/terrain-sculpt/index.js"
+      "types": "./pkg/terrain-sculpt/index.d.ts",
+      "import": "./pkg/terrain-sculpt/index.js",
+      "default": "./pkg/terrain-sculpt/index.js"
     },
     "./decal-pool": {
-      "types": "./dist/decal-pool/index.d.ts",
-      "import": "./dist/decal-pool/index.js",
-      "default": "./dist/decal-pool/index.js"
+      "types": "./pkg/decal-pool/index.d.ts",
+      "import": "./pkg/decal-pool/index.js",
+      "default": "./pkg/decal-pool/index.js"
     },
     "./ragdoll": {
-      "types": "./dist/ragdoll/index.d.ts",
-      "import": "./dist/ragdoll/index.js",
-      "default": "./dist/ragdoll/index.js"
+      "types": "./pkg/ragdoll/index.d.ts",
+      "import": "./pkg/ragdoll/index.js",
+      "default": "./pkg/ragdoll/index.js"
     },
     "./platform-motion": {
-      "types": "./dist/platform-motion/index.d.ts",
-      "import": "./dist/platform-motion/index.js",
-      "default": "./dist/platform-motion/index.js"
+      "types": "./pkg/platform-motion/index.d.ts",
+      "import": "./pkg/platform-motion/index.js",
+      "default": "./pkg/platform-motion/index.js"
     },
     "./hull-buoyancy": {
-      "types": "./dist/hull-buoyancy/index.d.ts",
-      "import": "./dist/hull-buoyancy/index.js",
-      "default": "./dist/hull-buoyancy/index.js"
+      "types": "./pkg/hull-buoyancy/index.d.ts",
+      "import": "./pkg/hull-buoyancy/index.js",
+      "default": "./pkg/hull-buoyancy/index.js"
     },
     "./constraint-chains": {
-      "types": "./dist/constraint-chains/index.d.ts",
-      "import": "./dist/constraint-chains/index.js",
-      "default": "./dist/constraint-chains/index.js"
+      "types": "./pkg/constraint-chains/index.d.ts",
+      "import": "./pkg/constraint-chains/index.js",
+      "default": "./pkg/constraint-chains/index.js"
     },
     "./cloth-tear": {
-      "types": "./dist/cloth-tear/index.d.ts",
-      "import": "./dist/cloth-tear/index.js",
-      "default": "./dist/cloth-tear/index.js"
+      "types": "./pkg/cloth-tear/index.d.ts",
+      "import": "./pkg/cloth-tear/index.js",
+      "default": "./pkg/cloth-tear/index.js"
     },
     "./water-ripples": {
-      "types": "./dist/water-ripples/index.d.ts",
-      "import": "./dist/water-ripples/index.js",
-      "default": "./dist/water-ripples/index.js"
+      "types": "./pkg/water-ripples/index.d.ts",
+      "import": "./pkg/water-ripples/index.js",
+      "default": "./pkg/water-ripples/index.js"
     },
     "./weather-atmosphere": {
-      "types": "./dist/weather-atmosphere/index.d.ts",
-      "import": "./dist/weather-atmosphere/index.js",
-      "default": "./dist/weather-atmosphere/index.js"
+      "types": "./pkg/weather-atmosphere/index.d.ts",
+      "import": "./pkg/weather-atmosphere/index.js",
+      "default": "./pkg/weather-atmosphere/index.js"
     },
     "./foliage-wake": {
-      "types": "./dist/foliage-wake/index.d.ts",
-      "import": "./dist/foliage-wake/index.js",
-      "default": "./dist/foliage-wake/index.js"
+      "types": "./pkg/foliage-wake/index.d.ts",
+      "import": "./pkg/foliage-wake/index.js",
+      "default": "./pkg/foliage-wake/index.js"
     },
     "./surface-detail": {
-      "types": "./dist/surface-detail/index.d.ts",
-      "import": "./dist/surface-detail/index.js",
-      "default": "./dist/surface-detail/index.js"
+      "types": "./pkg/surface-detail/index.d.ts",
+      "import": "./pkg/surface-detail/index.js",
+      "default": "./pkg/surface-detail/index.js"
     },
     "./crowd-avoidance": {
-      "types": "./dist/crowd-avoidance/index.d.ts",
-      "import": "./dist/crowd-avoidance/index.js",
-      "default": "./dist/crowd-avoidance/index.js"
+      "types": "./pkg/crowd-avoidance/index.d.ts",
+      "import": "./pkg/crowd-avoidance/index.js",
+      "default": "./pkg/crowd-avoidance/index.js"
     },
     "./spline-transit": {
-      "types": "./dist/spline-transit/index.d.ts",
-      "import": "./dist/spline-transit/index.js",
-      "default": "./dist/spline-transit/index.js"
+      "types": "./pkg/spline-transit/index.d.ts",
+      "import": "./pkg/spline-transit/index.js",
+      "default": "./pkg/spline-transit/index.js"
     },
     "./spatial-perception": {
-      "types": "./dist/spatial-perception/index.d.ts",
-      "import": "./dist/spatial-perception/index.js",
-      "default": "./dist/spatial-perception/index.js"
+      "types": "./pkg/spatial-perception/index.d.ts",
+      "import": "./pkg/spatial-perception/index.js",
+      "default": "./pkg/spatial-perception/index.js"
     },
     "./render-portals": {
-      "types": "./dist/render-portals/index.d.ts",
-      "import": "./dist/render-portals/index.js",
-      "default": "./dist/render-portals/index.js"
+      "types": "./pkg/render-portals/index.d.ts",
+      "import": "./pkg/render-portals/index.js",
+      "default": "./pkg/render-portals/index.js"
     },
     "./lod-impostor": {
-      "types": "./dist/lod-impostor/index.d.ts",
-      "import": "./dist/lod-impostor/index.js",
-      "default": "./dist/lod-impostor/index.js"
+      "types": "./pkg/lod-impostor/index.d.ts",
+      "import": "./pkg/lod-impostor/index.js",
+      "default": "./pkg/lod-impostor/index.js"
     },
     "./camera-rig": {
-      "types": "./dist/camera-rig/index.d.ts",
-      "import": "./dist/camera-rig/index.js",
-      "default": "./dist/camera-rig/index.js"
+      "types": "./pkg/camera-rig/index.d.ts",
+      "import": "./pkg/camera-rig/index.js",
+      "default": "./pkg/camera-rig/index.js"
     },
     "./gpu-particles": {
-      "types": "./dist/gpu-particles/index.d.ts",
-      "import": "./dist/gpu-particles/index.js",
-      "default": "./dist/gpu-particles/index.js"
+      "types": "./pkg/gpu-particles/index.d.ts",
+      "import": "./pkg/gpu-particles/index.js",
+      "default": "./pkg/gpu-particles/index.js"
     },
     "./foley-audio": {
-      "types": "./dist/foley-audio/index.d.ts",
-      "import": "./dist/foley-audio/index.js",
-      "default": "./dist/foley-audio/index.js"
+      "types": "./pkg/foley-audio/index.d.ts",
+      "import": "./pkg/foley-audio/index.js",
+      "default": "./pkg/foley-audio/index.js"
     },
     "./grammar-layout": {
-      "types": "./dist/grammar-layout/index.d.ts",
-      "import": "./dist/grammar-layout/index.js",
-      "default": "./dist/grammar-layout/index.js"
+      "types": "./pkg/grammar-layout/index.d.ts",
+      "import": "./pkg/grammar-layout/index.js",
+      "default": "./pkg/grammar-layout/index.js"
     },
     "./ik-locomotion": {
-      "types": "./dist/ik-locomotion/index.d.ts",
-      "import": "./dist/ik-locomotion/index.js",
-      "default": "./dist/ik-locomotion/index.js"
+      "types": "./pkg/ik-locomotion/index.d.ts",
+      "import": "./pkg/ik-locomotion/index.js",
+      "default": "./pkg/ik-locomotion/index.js"
     },
     "./spatial-grid": {
-      "types": "./dist/spatial-grid/index.d.ts",
-      "import": "./dist/spatial-grid/index.js",
-      "default": "./dist/spatial-grid/index.js"
+      "types": "./pkg/spatial-grid/index.d.ts",
+      "import": "./pkg/spatial-grid/index.js",
+      "default": "./pkg/spatial-grid/index.js"
     },
     "./projectile-ballistics": {
-      "types": "./dist/projectile-ballistics/index.d.ts",
-      "import": "./dist/projectile-ballistics/index.js",
-      "default": "./dist/projectile-ballistics/index.js"
+      "types": "./pkg/projectile-ballistics/index.d.ts",
+      "import": "./pkg/projectile-ballistics/index.js",
+      "default": "./pkg/projectile-ballistics/index.js"
     },
     "./aerodynamics": {
-      "types": "./dist/aerodynamics/index.d.ts",
-      "import": "./dist/aerodynamics/index.js",
-      "default": "./dist/aerodynamics/index.js"
+      "types": "./pkg/aerodynamics/index.d.ts",
+      "import": "./pkg/aerodynamics/index.js",
+      "default": "./pkg/aerodynamics/index.js"
     },
     "./orbital-gravity": {
-      "types": "./dist/orbital-gravity/index.d.ts",
-      "import": "./dist/orbital-gravity/index.js",
-      "default": "./dist/orbital-gravity/index.js"
+      "types": "./pkg/orbital-gravity/index.d.ts",
+      "import": "./pkg/orbital-gravity/index.js",
+      "default": "./pkg/orbital-gravity/index.js"
     },
     "./voxel-isosurface": {
-      "types": "./dist/voxel-isosurface/index.d.ts",
-      "import": "./dist/voxel-isosurface/index.js",
-      "default": "./dist/voxel-isosurface/index.js"
+      "types": "./pkg/voxel-isosurface/index.d.ts",
+      "import": "./pkg/voxel-isosurface/index.js",
+      "default": "./pkg/voxel-isosurface/index.js"
     },
     "./inverse-kinematics": {
-      "types": "./dist/inverse-kinematics/index.d.ts",
-      "import": "./dist/inverse-kinematics/index.js",
-      "default": "./dist/inverse-kinematics/index.js"
+      "types": "./pkg/inverse-kinematics/index.d.ts",
+      "import": "./pkg/inverse-kinematics/index.js",
+      "default": "./pkg/inverse-kinematics/index.js"
     },
     "./fluid-plume": {
-      "types": "./dist/fluid-plume/index.d.ts",
-      "import": "./dist/fluid-plume/index.js",
-      "default": "./dist/fluid-plume/index.js"
+      "types": "./pkg/fluid-plume/index.d.ts",
+      "import": "./pkg/fluid-plume/index.js",
+      "default": "./pkg/fluid-plume/index.js"
     },
     "./hud-and-replay": {
-      "types": "./dist/hud-and-replay/index.d.ts",
-      "import": "./dist/hud-and-replay/index.js",
-      "default": "./dist/hud-and-replay/index.js"
+      "types": "./pkg/hud-and-replay/index.d.ts",
+      "import": "./pkg/hud-and-replay/index.js",
+      "default": "./pkg/hud-and-replay/index.js"
     }
   },
   "scripts": {
@@ -184,7 +184,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx tests/run.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf pkg dist server.js",
     "lint": "tsc --noEmit"
   },
   "peerDependencies": {
