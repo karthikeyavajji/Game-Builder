@@ -39,7 +39,15 @@
     "src/gpu-particles/**/*.ts",
     "src/foley-audio/**/*.ts",
     "src/grammar-layout/**/*.ts",
-    "src/ik-locomotion/**/*.ts"
+    "src/ik-locomotion/**/*.ts",
+    "src/spatial-grid/**/*.ts",
+    "src/projectile-ballistics/**/*.ts",
+    "src/aerodynamics/**/*.ts",
+    "src/orbital-gravity/**/*.ts",
+    "src/voxel-isosurface/**/*.ts",
+    "src/inverse-kinematics/**/*.ts",
+    "src/fluid-plume/**/*.ts",
+    "src/hud-and-replay/**/*.ts"
   ],
   "exclude": ["node_modules", "dist", "tests", "src/App.tsx", "src/main.tsx", "src/showcase"]
 }

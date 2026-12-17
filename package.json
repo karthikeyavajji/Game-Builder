@@ -135,6 +135,46 @@
       "types": "./dist/ik-locomotion/index.d.ts",
       "import": "./dist/ik-locomotion/index.js",
       "default": "./dist/ik-locomotion/index.js"
+    },
+    "./spatial-grid": {
+      "types": "./dist/spatial-grid/index.d.ts",
+      "import": "./dist/spatial-grid/index.js",
+      "default": "./dist/spatial-grid/index.js"
+    },
+    "./projectile-ballistics": {
+      "types": "./dist/projectile-ballistics/index.d.ts",
+      "import": "./dist/projectile-ballistics/index.js",
+      "default": "./dist/projectile-ballistics/index.js"
+    },
+    "./aerodynamics": {
+      "types": "./dist/aerodynamics/index.d.ts",
+      "import": "./dist/aerodynamics/index.js",
+      "default": "./dist/aerodynamics/index.js"
+    },
+    "./orbital-gravity": {
+      "types": "./dist/orbital-gravity/index.d.ts",
+      "import": "./dist/orbital-gravity/index.js",
+      "default": "./dist/orbital-gravity/index.js"
+    },
+    "./voxel-isosurface": {
+      "types": "./dist/voxel-isosurface/index.d.ts",
+      "import": "./dist/voxel-isosurface/index.js",
+      "default": "./dist/voxel-isosurface/index.js"
+    },
+    "./inverse-kinematics": {
+      "types": "./dist/inverse-kinematics/index.d.ts",
+      "import": "./dist/inverse-kinematics/index.js",
+      "default": "./dist/inverse-kinematics/index.js"
+    },
+    "./fluid-plume": {
+      "types": "./dist/fluid-plume/index.d.ts",
+      "import": "./dist/fluid-plume/index.js",
+      "default": "./dist/fluid-plume/index.js"
+    },
+    "./hud-and-replay": {
+      "types": "./dist/hud-and-replay/index.d.ts",
+      "import": "./dist/hud-and-replay/index.js",
+      "default": "./dist/hud-and-replay/index.js"
     }
   },
   "scripts": {
@@ -150,28 +190,23 @@
   "peerDependencies": {
     "three": "^0.186.1"
   },
-  "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "lucide-react": "^0.546.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "express": "^4.21.2",
-    "dotenv": "^17.2.3"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@types/express": "^4.17.21",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.1",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
     "tailwindcss": "^4.3.3",
-    "three": "^0.187.0",
+    "three": "^0.186.1",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
   }
 }

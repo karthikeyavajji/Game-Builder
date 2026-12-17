@@ -27,8 +27,8 @@
     },
     {
       "subpath": "./manifest",
-      "purpose": "Machine-readable catalog of all 25 subpaths, exported symbols, peer requirements, and adapter callbacks.",
-      "exports": ["LIBRARY_MANIFEST", "getSubpathManifest", "listSubpaths"],
+      "purpose": "Machine-readable catalog of all 33 subpaths, exported symbols, peer requirements, and adapter callbacks.",
+      "exports": ["LIBRARY_MANIFEST", "getSubpathManifest", "listSubpaths", "SubpathManifestEntry", "LibraryManifest"],
       "peerRequirements": [],
       "adapterCallbacks": []
     },
@@ -153,8 +153,8 @@
     },
     {
       "subpath": "./lod-impostor",
-      "purpose": "Multi-angle billboard/impostor atlas baker and THREE.LOD / instanced cluster manager.",
-      "exports": ["bakeImpostorAtlas", "ImpostorLODManager", "ImpostorBakeOptions", "ImpostorAtlasResult", "LODClusterOptions"],
+      "purpose": "Multi-angle billboard/impostor diffuse+normal atlas baker, view-angle UV shader switcher, and THREE.LOD / instanced cluster manager.",
+      "exports": ["bakeImpostorAtlas", "computeImpostorCellIndex", "ImpostorLODManager", "ImpostorBakeOptions", "ImpostorBillboardOptions", "ImpostorAtlasResult", "LODClusterOptions"],
       "peerRequirements": ["three"],
       "adapterCallbacks": []
     },
@@ -181,8 +181,8 @@
     },
     {
       "subpath": "./grammar-layout",
-      "purpose": "Domain-agnostic OBB subdivision, 2D polygon inset/extrusion, planar MST+loop graphs, and 3D socket attachment solver.",
-      "exports": ["splitOBBByRatio", "insetPolygon2D", "extrudeProfileWithCap", "generatePlanarGraph", "solveSocketAttachment", "OBB3D", "PlanarGraphNode", "PlanarGraphEdge", "PlanarGraphResult", "TransformSocket", "SocketPlacementResult"],
+      "purpose": "Domain-agnostic OBB subdivision, 2D polygon inset/Voronoi partitioning, extrusion, planar graphs with corner fillets, and socket attachment.",
+      "exports": ["splitOBBByRatio", "insetPolygon2D", "partitionPolygonVoronoi", "extrudeProfileWithCap", "generatePlanarGraph", "createIntersectionFillets", "solveSocketAttachment", "OBB3D", "PlanarGraphNode", "PlanarGraphEdge", "PlanarGraphResult", "VoronoiCell2D", "IntersectionFilletMesh", "TransformSocket", "SocketPlacementResult"],
       "peerRequirements": ["three"],
       "adapterCallbacks": []
     },
@@ -192,6 +192,62 @@
       "exports": ["MultiLimbGaitController", "LimbChainSpec", "GaitControllerOptions"],
       "peerRequirements": ["three"],
       "adapterCallbacks": ["HeightQueryFn"]
+    },
+    {
+      "subpath": "./spatial-grid",
+      "purpose": "Allocation-free 3D/2D spatial hash grids with O(1) cell queries, Amanatides-Woo DDA ray traversal, fixed-step accumulator, and seeded PRNG.",
+      "exports": ["SpatialHashGrid3D", "SpatialHashGrid2D", "FixedStepAccumulator", "createSeededRng", "SpatialEntry3D", "SpatialEntry2D", "DDACellVisit3D", "DDACellVisit2D", "SeededRng", "FixedStepOptions"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": []
+    },
+    {
+      "subpath": "./projectile-ballistics",
+      "purpose": "Pre-allocated swept-segment projectile pool with gravity, quadratic air drag, crosswind, ricochet, penetration, and shockwave falloff.",
+      "exports": ["BallisticSystem", "computeShockwaveFalloff", "SurfaceBallisticMaterial", "ProjectileSpawnOptions", "ProjectileState", "BallisticImpactEvent", "BallisticSystemOptions", "ShockwaveFalloffResult"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": ["RaycastQueryFn", "materialResolver", "onHit", "onRicochet", "onPenetrate", "onExpire"]
+    },
+    {
+      "subpath": "./aerodynamics",
+      "purpose": "Multi-surface airfoil physics solver computing relative airflow, angle of attack, stall lift curves, induced drag, control deflections, thrust, and ground effect.",
+      "exports": ["AerodynamicBodySolver", "AirfoilSurfaceSpec", "AerodynamicSurfaceForces", "AerodynamicStepResult", "AerodynamicBodyOptions"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": ["PhysicsBodyProxy", "HeightQueryFn"]
+    },
+    {
+      "subpath": "./orbital-gravity",
+      "purpose": "Configurable directional zones, radial attractors, surface-normal gravity fields, and smooth surface-align quaternion helper.",
+      "exports": ["GravityFieldSolver", "computeSurfaceAlignQuaternion", "DirectionalGravityRegion", "RadialGravityAttractor", "SurfaceNormalAttractor", "GravityFieldOptions"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": ["PhysicsBodyProxy", "sampleSurfaceNormal"]
+    },
+    {
+      "subpath": "./voxel-isosurface",
+      "purpose": "Chunked 3D voxel & SDF density editing with greedy coplanar meshing, vertex AO, smooth isosurface extraction, and dirty collider sync.",
+      "exports": ["VoxelChunkVolume", "buildGreedyVoxelMesh", "buildMarchingCubesMesh", "VoxelVolumeOptions", "VoxelChunkData", "GreedyMeshOptions"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": ["ColliderSyncAdapter"]
+    },
+    {
+      "subpath": "./inverse-kinematics",
+      "purpose": "Arbitrary N-bone FABRIK with pole-vector hints, constrained CCD hinge/swing IK, and multi-bone proportional aim twist.",
+      "exports": ["solveFABRIKChain", "solveCCDIKChain", "applyMultiBoneAimTwist", "IKJointConstraint", "IKSolverResult"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": []
+    },
+    {
+      "subpath": "./fluid-plume",
+      "purpose": "Zero-allocation 2D and 3D Eulerian advection/diffusion/projection fluid plume grids with thermal buoyancy and vorticity confinement.",
+      "exports": ["FluidPlumeGrid2D", "FluidPlumeGrid3D", "FluidGrid2DOptions", "FluidGrid3DOptions"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": []
+    },
+    {
+      "subpath": "./hud-and-replay",
+      "purpose": "3D-to-2D viewport projection with behind-camera detection and edge clamping, critically damped 2D HUD springs, and ring-buffer state replay.",
+      "exports": ["projectWorldToViewport", "ScreenMarkerSpring", "StateReplayBuffer", "ViewportProjectionResult", "ReplaySnapshot", "SnapshotInterpolator"],
+      "peerRequirements": ["three"],
+      "adapterCallbacks": []
     }
   ]
 }

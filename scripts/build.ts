@@ -29,6 +29,14 @@ const MODULES = [
   'foley-audio',
   'grammar-layout',
   'ik-locomotion',
+  'spatial-grid',
+  'projectile-ballistics',
+  'aerodynamics',
+  'orbital-gravity',
+  'voxel-isosurface',
+  'inverse-kinematics',
+  'fluid-plume',
+  'hud-and-replay',
 ];
 
 async function runBuild(): Promise<void> {
@@ -61,12 +69,40 @@ async function runBuild(): Promise<void> {
     stdio: 'inherit',
   });
 
-  const rootManifest = path.join(root, 'manifest.json');
-  if (fs.existsSync(rootManifest)) {
-    fs.copyFileSync(rootManifest, path.join(distDir, 'manifest.json'));
+  const rootManifestPath = path.join(root, 'manifest.json');
+  if (!fs.existsSync(rootManifestPath)) {
+    throw new Error('Missing manifest.json at repository root');
   }
 
-  console.log(`Built ${MODULES.length} ESM modules + .d.ts declarations into dist/`);
+  fs.copyFileSync(rootManifestPath, path.join(distDir, 'manifest.json'));
+
+  const manifest = JSON.parse(fs.readFileSync(rootManifestPath, 'utf8')) as {
+    subpaths: Array<{ subpath: string }>;
+  };
+
+  for (const entry of manifest.subpaths) {
+    const folder = entry.subpath.startsWith('./') ? entry.subpath.slice(2) : entry.subpath;
+    const jsFile = path.join(distDir, folder, 'index.js');
+    const dtsFile = path.join(distDir, folder, 'index.d.ts');
+
+    if (!fs.existsSync(jsFile)) {
+      throw new Error(`Build verification failed: missing ${jsFile} for ${entry.subpath}`);
+    }
+    if (!fs.existsSync(dtsFile)) {
+      throw new Error(`Build verification failed: missing ${dtsFile} for ${entry.subpath}`);
+    }
+
+    const jsContent = fs.readFileSync(jsFile, 'utf8');
+    if (
+      jsContent.includes('WebGLRenderer.js') ||
+      jsContent.includes('THREE.REVISION') ||
+      jsContent.includes('ShaderChunk.js')
+    ) {
+      throw new Error(`Build verification failed: three internals bundled inside ${jsFile}`);
+    }
+  }
+
+  console.log(`Verified & built ${MODULES.length} ESM modules + .d.ts declarations into dist/`);
 }
 
 runBuild().catch((err) => {

@@ -25,6 +25,18 @@ export interface PlanarGraphResult {
   filletSegments: Array<{ points: THREE.Vector3[] }>;
 }
 
+export interface VoronoiCell2D {
+  site: THREE.Vector2;
+  siteIndex: number;
+  polygon: THREE.Vector2[];
+}
+
+export interface IntersectionFilletMesh {
+  nodeId: number;
+  geometry: THREE.BufferGeometry;
+  outline: THREE.Vector2[];
+}
+
 export interface TransformSocket {
   id: string;
   position: THREE.Vector3;
@@ -42,12 +54,10 @@ export interface SocketPlacementResult {
 }
 
 const _tmpV = new THREE.Vector3();
-const _tmpQ = new THREE.Quaternion();
 const _partMat = new THREE.Matrix4();
 const _rollQ = new THREE.Quaternion();
 const _invQ = new THREE.Quaternion();
 const _hostBasis = new THREE.Matrix4();
-const _partBasis = new THREE.Matrix4();
 
 function createSeededRng(seed: number): () => number {
   let s = seed >>> 0;
@@ -119,7 +129,6 @@ export function insetPolygon2D(
   const n = polygon.length;
   if (n < 3) return [];
 
-  // Ensure CCW orientation
   let signedArea = 0;
   for (let i = 0; i < n; i++) {
     const a = polygon[i];
@@ -161,6 +170,88 @@ export function insetPolygon2D(
   return result;
 }
 
+function clipPolygonHalfPlane2D(
+  poly: THREE.Vector2[],
+  px: number,
+  py: number,
+  nx: number,
+  ny: number
+): THREE.Vector2[] {
+  if (poly.length < 3) return [];
+  const out: THREE.Vector2[] = [];
+
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % poly.length];
+    const da = (a.x - px) * nx + (a.y - py) * ny;
+    const db = (b.x - px) * nx + (b.y - py) * ny;
+    const inA = da <= 1e-7;
+    const inB = db <= 1e-7;
+
+    if (inA && inB) {
+      out.push(b.clone());
+    } else if (inA && !inB) {
+      const t = da / (da - db);
+      out.push(new THREE.Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
+    } else if (!inA && inB) {
+      const t = da / (da - db);
+      out.push(new THREE.Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
+      out.push(b.clone());
+    }
+  }
+
+  // Deduplicate close vertices
+  const cleaned: THREE.Vector2[] = [];
+  for (let i = 0; i < out.length; i++) {
+    const cur = out[i];
+    const prev = cleaned.length > 0 ? cleaned[cleaned.length - 1] : out[out.length - 1];
+    if (cur.distanceToSquared(prev) > 1e-9) {
+      cleaned.push(cur);
+    }
+  }
+  return cleaned;
+}
+
+export function partitionPolygonVoronoi(
+  boundaryPolygon2D: THREE.Vector2[],
+  sites: THREE.Vector2[],
+  insetMargin = 0
+): VoronoiCell2D[] {
+  if (boundaryPolygon2D.length < 3 || sites.length === 0) return [];
+
+  const cells: VoronoiCell2D[] = [];
+  for (let i = 0; i < sites.length; i++) {
+    const si = sites[i];
+    let cellPoly = boundaryPolygon2D.map((p) => p.clone());
+
+    for (let j = 0; j < sites.length; j++) {
+      if (i === j || cellPoly.length < 3) continue;
+      const sj = sites[j];
+      const dx = sj.x - si.x;
+      const dy = sj.y - si.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 1e-7) continue;
+
+      const mx = (si.x + sj.x) * 0.5;
+      const my = (si.y + sj.y) * 0.5;
+      cellPoly = clipPolygonHalfPlane2D(cellPoly, mx, my, dx / len, dy / len);
+    }
+
+    if (cellPoly.length >= 3) {
+      const finalPoly =
+        insetMargin > 0 ? insetPolygon2D(cellPoly, insetMargin) : cellPoly;
+      if (finalPoly.length >= 3) {
+        cells.push({
+          site: si.clone(),
+          siteIndex: i,
+          polygon: finalPoly,
+        });
+      }
+    }
+  }
+  return cells;
+}
+
 export function extrudeProfileWithCap(
   polygon: THREE.Vector2[],
   height: number,
@@ -182,7 +273,6 @@ export function extrudeProfileWithCap(
     bevelSegments: bevel > 0 ? 2 : 1,
     steps: 1,
   });
-  // Rotate so extrusion axis +Z maps to +Y
   geo.rotateX(-Math.PI * 0.5);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
@@ -226,7 +316,6 @@ export function generatePlanarGraph(
     }
   }
 
-  // Candidate grid + diagonal edges
   const candidates: Array<{ a: number; b: number; length: number }> = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -252,7 +341,6 @@ export function generatePlanarGraph(
 
   candidates.sort((u, v) => u.length - v.length);
 
-  // Kruskal MST
   const parent = nodes.map((_, i) => i);
   const find = (x: number): number => {
     while (parent[x] !== x) {
@@ -281,7 +369,6 @@ export function generatePlanarGraph(
     }
   }
 
-  // Generate corner fillet curve segments at degree-2+ junctions
   const filletSegments: Array<{ points: THREE.Vector3[] }> = [];
   for (let i = 0; i < nodes.length; i++) {
     const nbs = adj[i];
@@ -314,6 +401,131 @@ export function generatePlanarGraph(
   return { nodes, edges, filletSegments };
 }
 
+export function createIntersectionFillets(
+  graph: PlanarGraphResult,
+  width: number,
+  filletRadius = width * 0.45,
+  segments = 6
+): IntersectionFilletMesh[] {
+  const halfW = Math.max(0.02, width * 0.5);
+  const segs = Math.max(2, Math.floor(segments));
+  const adj: number[][] = graph.nodes.map(() => []);
+
+  for (let i = 0; i < graph.edges.length; i++) {
+    const e = graph.edges[i];
+    adj[e.a].push(e.b);
+    adj[e.b].push(e.a);
+  }
+
+  const results: IntersectionFilletMesh[] = [];
+
+  for (let i = 0; i < graph.nodes.length; i++) {
+    const nbs = adj[i];
+    if (nbs.length < 2) continue;
+
+    const center = graph.nodes[i];
+    const dirs = nbs
+      .map((nbId) => {
+        const nb = graph.nodes[nbId];
+        const dx = nb.x - center.x;
+        const dz = nb.z - center.z;
+        const len = Math.hypot(dx, dz) || 1;
+        return {
+          angle: Math.atan2(dz, dx),
+          ux: dx / len,
+          uz: dz / len,
+          len,
+        };
+      })
+      .sort((a, b) => a.angle - b.angle);
+
+    const outline: THREE.Vector2[] = [];
+    for (let k = 0; k < dirs.length; k++) {
+      const d0 = dirs[k];
+      const d1 = dirs[(k + 1) % dirs.length];
+
+      // Right border of d0 and left border of d1
+      const r0x = -d0.uz;
+      const r0z = d0.ux;
+      const l1x = d1.uz;
+      const l1z = -d1.ux;
+
+      const reach = Math.min(halfW + filletRadius, d0.len * 0.45, d1.len * 0.45);
+      const pStart = new THREE.Vector2(
+        center.x + d0.ux * reach + r0x * halfW,
+        center.z + d0.uz * reach + r0z * halfW
+      );
+      const pEnd = new THREE.Vector2(
+        center.x + d1.ux * reach + l1x * halfW,
+        center.z + d1.uz * reach + l1z * halfW
+      );
+
+      // Control point near border intersection
+      const ctrl = new THREE.Vector2(
+        center.x + (r0x + l1x) * halfW * 0.65,
+        center.z + (r0z + l1z) * halfW * 0.65
+      );
+
+      for (let s = 0; s <= segs; s++) {
+        const t = s / segs;
+        const mt = 1 - t;
+        const px = mt * mt * pStart.x + 2 * mt * t * ctrl.x + t * t * pEnd.x;
+        const pz = mt * mt * pStart.y + 2 * mt * t * ctrl.y + t * t * pEnd.y;
+        outline.push(new THREE.Vector2(px, pz));
+      }
+    }
+
+    // Fan triangulation from node center
+    const vertCount = outline.length + 1;
+    const positions = new Float32Array(vertCount * 3);
+    const normals = new Float32Array(vertCount * 3);
+    const uvs = new Float32Array(vertCount * 2);
+
+    positions[0] = center.x;
+    positions[1] = 0;
+    positions[2] = center.z;
+    normals[1] = 1;
+    uvs[0] = 0.5;
+    uvs[1] = 0.5;
+
+    const invR = 1 / Math.max(0.01, halfW + filletRadius);
+    for (let v = 0; v < outline.length; v++) {
+      const pt = outline[v];
+      const base = (v + 1) * 3;
+      positions[base] = pt.x;
+      positions[base + 1] = 0;
+      positions[base + 2] = pt.y;
+      normals[base + 1] = 1;
+      uvs[(v + 1) * 2] = 0.5 + (pt.x - center.x) * invR * 0.5;
+      uvs[(v + 1) * 2 + 1] = 0.5 + (pt.y - center.z) * invR * 0.5;
+    }
+
+    const indices = new Uint16Array(outline.length * 3);
+    for (let v = 0; v < outline.length; v++) {
+      const nextV = (v + 1) % outline.length;
+      indices[v * 3] = 0;
+      indices[v * 3 + 1] = nextV + 1;
+      indices[v * 3 + 2] = v + 1;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+
+    results.push({
+      nodeId: center.id,
+      geometry,
+      outline,
+    });
+  }
+
+  return results;
+}
+
 function makeSocketFrame(normal: THREE.Vector3, roll = 0): THREE.Quaternion {
   const n = normal.clone().normalize();
   const upRef = Math.abs(n.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
@@ -340,7 +552,6 @@ export function solveSocketAttachment(
       const ps = partSockets[p];
       if ((hs.tagMask & ps.tagMask) === 0) continue;
 
-      // Align part socket's outward normal opposite to host socket's outward normal
       const hostQ = makeSocketFrame(hs.normal, hs.roll ?? 0);
       const oppNormal = ps.normal.clone().negate();
       const partSocketQ = makeSocketFrame(oppNormal, ps.roll ?? 0);
@@ -350,7 +561,6 @@ export function solveSocketAttachment(
       _tmpV.copy(ps.position).applyQuaternion(worldQ);
       const worldPos = hs.position.clone().sub(_tmpV);
 
-      // Compute transformed part AABB and check against occupied bounds
       _partMat.compose(worldPos, worldQ, _tmpV.set(1, 1, 1));
       const worldBox = partLocalBounds.clone().applyMatrix4(_partMat);
       worldBox.expandByScalar(-0.01);
@@ -376,6 +586,3 @@ export function solveSocketAttachment(
   }
   return null;
 }
-
-void _tmpQ;
-void _partBasis;
